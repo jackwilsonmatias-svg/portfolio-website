@@ -8,16 +8,15 @@ body {
   scroll-behavior: smooth;
 }
 
-
+/* HEADER */
 header {
   background: #1e3a8a;
   color: #fff;
-  padding: 1.5rem;
+  padding: 1.2rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  animation: slideDown 1s ease-out;
 }
 
 nav a {
@@ -28,27 +27,19 @@ nav a {
 }
 
 .logo {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: bold;
 }
 
-
+/* SECTIONS */
 .section {
   padding: 3rem 1rem;
   max-width: 900px;
   margin: auto;
   text-align: center;
-  opacity: 0;
-  transform: translateY(50px);
-  animation: fadeUp 1s forwards;
 }
 
-.section:nth-of-type(2) { animation-delay: 0.3s; }
-.section:nth-of-type(3) { animation-delay: 0.6s; }
-.section:nth-of-type(4) { animation-delay: 0.9s; }
-.section:nth-of-type(5) { animation-delay: 1.2s; }
-
-
+/* PROFILE PHOTO */
 .profile {
   width: 160px;
   height: 160px;
@@ -57,7 +48,7 @@ nav a {
   object-fit: cover;
 }
 
-
+/* HOBBIES */
 .hobby-list {
   list-style: none;
   padding: 0;
@@ -69,13 +60,14 @@ nav a {
   font-size: 1.2rem;
 }
 
-
+/* PROJECT SECTION */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
   margin-top: 20px;
 }
+
 .project-card {
   background: #fff;
   padding: 1.5rem;
@@ -83,12 +75,16 @@ nav a {
   box-shadow: 0 3px 8px rgba(0,0,0,0.1);
   transition: transform 0.3s, box-shadow 0.3s;
 }
+.project-card img {
+  width: 100%;
+  border-radius: 10px;
+}
 .project-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 6px 15px rgba(0,0,0,0.2);
 }
 
-
+/* SKILLS */
 .skill {
   margin: 15px auto;
   max-width: 400px;
@@ -97,11 +93,13 @@ nav a {
   align-items: center;
   gap: 10px;
 }
+
 .skill i {
   font-size: 1.2rem;
   color: #1e90ff;
   min-width: 25px;
 }
+
 .progress {
   flex: 1;
   background: #ddd;
@@ -109,29 +107,32 @@ nav a {
   border-radius: 5px;
   overflow: hidden;
 }
+
 .progress div {
   height: 10px;
   background: #1e90ff;
   border-radius: 5px;
 }
 
-
+/* SOCIAL LINKS */
 .social-links {
   display: flex;
   justify-content: center;
   gap: 15px;
   margin-top: 1rem;
 }
+
 .social-links a {
   color: #1e3a8a;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   transition: color 0.3s;
 }
+
 .social-links a:hover {
   color: #ffd369;
 }
 
-
+/* FOOTER */
 footer {
   text-align: center;
   padding: 1.5rem;
@@ -140,23 +141,38 @@ footer {
   margin-top: 2rem;
 }
 
+/* RESPONSIVE BREAKPOINTS */
 
-@keyframes slideDown {
-  from { transform: translateY(-50px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-
-@media (max-width: 600px) {
-  nav {
-    flex-direction: column;
-    gap: 10px;
+/* Tablets (768px - 1023px) */
+@media (max-width: 1023px) {
+  header {
+    padding: 1rem 1.5rem;
   }
+}
+
+/* Mobile (below 768px) */
+@media (max-width: 768px) {
+
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    margin-top: 10px;
+  }
+
+  nav a {
+    margin: 8px;
+    display: inline-block;
+  }
+
+  .profile {
+    width: 130px;
+    height: 130px;
+  }
+
   .section {
-    padding: 2rem 1rem;
+    padding: 2rem 0.8rem;
   }
 }
